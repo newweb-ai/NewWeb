@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Extension compatibility patch: Ensure window.fetch is writable so extension interceptors do not throw TypeError -->
+    <script>
+      (function() {
+        try {
+          var realFetch = window.fetch;
+          var activeFetch = realFetch;
+
+          // Attempt to redefine directly on window as a writable value property
+          try {
+            Object.defineProperty(window, 'fetch', {
+              value: function() {
+                return (activeFetch || realFetch).apply(this, arguments);
+              },
+              writable: true,
+              configurable: true,
+              enumerable: true
+            });
+          } catch (_) {
+            try {
+              Object.defineProperty(window, 'fetch', {
+                get: function() { return activeFetch || realFetch; },
+                set: function(fn) { activeFetch = fn; },
+                configurable: true,
+                enumerable: true
+              });
+            } catch (__) {}
+          }
+
+          // Also define setter on Window.prototype if fetch is an accessor there
+          try {
+            if (typeof Window !== 'undefined' && Window.prototype) {
+              var desc = Object.getOwnPropertyDescriptor(Window.prototype, 'fetch');
+              if (desc && !desc.set) {
+                Object.defineProperty(Window.prototype, 'fetch', {
+                  get: desc.get || function() { return activeFetch || realFetch; },
+                  set: function(fn) {
+                    activeFetch = fn;
+                    try { window.fetch = fn; } catch(e) {}
+                  },
+                  configurable: true,
+                  enumerable: true
+                });
+              }
+            }
+          } catch (_) {}
+        } catch (_) {}
+
+        // Global capture-phase error handler for extension errors
+        window.addEventListener('error', function(event) {
+          if (!event) return;
+          var msg = event.message || (event.error && event.error.message) || '';
+          var file = event.filename || '';
+          if (
+            file.indexOf('chrome-extension://') !== -1 ||
+            file.indexOf('moz-extension://') !== -1 ||
+            msg.indexOf('Cannot set property fetch') !== -1 ||
+            msg.indexOf('fetch of #<Window>') !== -1
+          ) {
+            if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+            if (typeof event.preventDefault === 'function') event.preventDefault();
+            return true;
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function(event) {
+          if (!event) return;
+          var reason = event.reason ? (event.reason.message || String(event.reason)) : '';
+          if (
+            reason.indexOf('fetch') !== -1 &&
+            (reason.indexOf('Cannot set property') !== -1 || reason.indexOf('getter') !== -1)
+          ) {
+            if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+            if (typeof event.preventDefault === 'function') event.preventDefault();
+          }
+        }, true);
+      })();
+    </script>
+    <title>New Web — Websites, Online Stores, AI Solutions</title>
+    <script>
+      (function() {
+        try {
+          if (localStorage.getItem('newweb-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <meta name="description" content="We turn ambitious ideas into beautifully designed websites, powerful online stores, and intelligent digital experiences. From First Idea to Final Launch." />
+    
+    <!-- Open Graph & Twitter -->
+    <meta property="og:title" content="New Web — You Think, We Create!" />
+    <meta property="og:description" content="We turn ambitious ideas into beautifully designed websites, powerful online stores, and intelligent digital experiences." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="New Web — You Think, We Create!" />
+    <meta name="twitter:description" content="We turn ambitious ideas into beautifully designed websites, powerful online stores, and intelligent digital experiences." />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/aistudio/Glossy_Gradient_NewWeb_Logo__1__e4e27920.png" />
+    
+    <!-- Typography: Plus Jakarta Sans & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#FCFDFF] dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased transition-colors duration-300 selection:bg-[#6257FF]/15 selection:text-[#6257FF]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,8 @@
+{
+  "name": "New Web - Digital Agency",
+  "description": "We turn ambitious ideas into beautifully designed websites, powerful online stores, and intelligent digital experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
