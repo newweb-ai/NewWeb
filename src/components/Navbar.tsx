@@ -92,12 +92,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, '#home')}
-            className="flex items-center group cursor-pointer shrink-0 dark:bg-white dark:px-2.5 dark:py-1 dark:rounded-xl dark:shadow-sm transition-colors duration-300"
+            className="flex items-center group cursor-pointer shrink-0"
           >
             <img
-              src="/assets/aistudio/Glossy_Gradient_NewWeb_Logo__1__e4e27920.png"
+              src="/assets/logo/newweb-logo-light.svg"
               alt="NewWeb home"
-              className="h-[38px] sm:h-10 md:h-11 lg:h-12 w-auto object-contain mix-blend-multiply group-hover:opacity-90 transition-opacity"
+              className="block dark:hidden h-[38px] sm:h-10 md:h-11 lg:h-12 w-auto object-contain group-hover:opacity-90 transition-opacity"
+            />
+            <img
+              src="/assets/logo/newweb-logo-dark.svg"
+              alt="NewWeb home"
+              className="hidden dark:block h-[38px] sm:h-10 md:h-11 lg:h-12 w-auto object-contain group-hover:opacity-90 transition-opacity"
             />
           </a>
 

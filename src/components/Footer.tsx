@@ -48,12 +48,17 @@ export const Footer: React.FC<FooterProps> = ({
             <a
               href="#home"
               onClick={(e) => handleSectionLink(e, 'home')}
-              className="inline-flex items-center mb-4 group cursor-pointer dark:bg-white dark:px-2.5 dark:py-1 dark:rounded-xl dark:shadow-sm transition-colors"
+              className="inline-flex items-center mb-4 group cursor-pointer"
             >
               <img
-                src="/assets/aistudio/Glossy_Gradient_NewWeb_Logo__1__e4e27920.png"
+                src="/assets/logo/newweb-logo-light.svg"
                 alt="NewWeb home"
-                className="h-10 sm:h-11 md:h-12 w-auto object-contain mix-blend-multiply group-hover:opacity-90 transition-opacity"
+                className="block dark:hidden h-10 sm:h-11 md:h-12 w-auto object-contain group-hover:opacity-90 transition-opacity"
+              />
+              <img
+                src="/assets/logo/newweb-logo-dark.svg"
+                alt="NewWeb home"
+                className="hidden dark:block h-10 sm:h-11 md:h-12 w-auto object-contain group-hover:opacity-90 transition-opacity"
               />
             </a>
 
