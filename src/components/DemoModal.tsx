@@ -7,6 +7,8 @@ import {
   Sparkles,
   Send,
   Mail,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { DemoFormData } from '../types';
 import { BUSINESS_CONTACT, LegalPageSlug } from '../data/legalContent';
@@ -23,12 +25,12 @@ const INITIAL_FORM: DemoFormData = {
   businessName: '',
   country: 'United States',
   whatsappNumber: '',
-  preferredContact: 'Email',
-  projectType: ['Website Design & Development'],
-  targetTimeline: '1 - 2 Months',
-  designPreference: 'Modern & Clean Glassmorphism',
+  preferredContact: '',
+  projectType: [],
+  targetTimeline: '',
+  designPreference: '',
   referenceLinks: '',
-  estimatedBudget: '$3,500 - $6,000',
+  estimatedBudget: '',
   additionalNotes: '',
 };
 
@@ -42,6 +44,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
   const [privacyAccepted, setPrivacyAccepted] = useState<boolean>(false);
   const [marketingOptIn, setMarketingOptIn] = useState<boolean>(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [copied, setCopied] = useState<boolean>(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -117,6 +120,12 @@ export const DemoModal: React.FC<DemoModalProps> = ({
     }
   };
 
+  const handleSkipToReview = () => {
+    if (currentStep === 1 && !validateCurrentStep()) return;
+    setErrors({});
+    setCurrentStep(totalSteps);
+  };
+
   const handleSubmit = () => {
     setIsSubmitted(true);
   };
@@ -135,32 +144,51 @@ export const DemoModal: React.FC<DemoModalProps> = ({
     }
   };
 
+  const buildEmailParts = () => {
+    const subject = `Free Website Demo Request - ${formData.businessName || formData.fullName}`;
+    const body = [
+      `Name: ${formData.fullName}`,
+      `Email: ${formData.email}`,
+      `Business: ${formData.businessName || 'Not provided'}`,
+      `Country: ${formData.country}`,
+      `Preferred Contact: ${formData.preferredContact || 'Not provided'}`,
+      `WhatsApp: ${formData.whatsappNumber || 'Not provided'}`,
+      `Services: ${formData.projectType.join(', ') || 'Not provided'}`,
+      `Target Timeline: ${formData.targetTimeline || 'Not provided'}`,
+      `Style Direction: ${formData.designPreference || 'Not provided'}`,
+      `Reference Links: ${formData.referenceLinks || 'Not provided'}`,
+      `Estimated Budget: ${formData.estimatedBudget || 'Not provided'}`,
+      `Optional Marketing Updates: ${marketingOptIn ? 'Yes' : 'No'}`,
+      `Notes: ${formData.additionalNotes || 'None'}`,
+    ].join('\n');
+    return { subject, body };
+  };
+
   const buildMailtoHref = () => {
-    const subject = encodeURIComponent(
-      `Free Website Demo Request - ${formData.businessName || formData.fullName}`
-    );
-    const body = encodeURIComponent(
-      [
-        `Name: ${formData.fullName}`,
-        `Email: ${formData.email}`,
-        `Business: ${formData.businessName || 'Not provided'}`,
-        `Country: ${formData.country}`,
-        `Preferred Contact: ${formData.preferredContact}`,
-        `WhatsApp: ${formData.whatsappNumber || 'Not provided'}`,
-        `Services: ${formData.projectType.join(', ')}`,
-        `Target Timeline: ${formData.targetTimeline}`,
-        `Style Direction: ${formData.designPreference}`,
-        `Reference Links: ${formData.referenceLinks || 'Not provided'}`,
-        `Estimated Budget: ${formData.estimatedBudget}`,
-        `Optional Marketing Updates: ${marketingOptIn ? 'Yes' : 'No'}`,
-        `Notes: ${formData.additionalNotes || 'None'}`,
-      ].join('\n')
-    );
-    return `mailto:${BUSINESS_CONTACT.supportEmail}?subject=${subject}&body=${body}`;
+    const { subject, body } = buildEmailParts();
+    return `mailto:${BUSINESS_CONTACT.supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const buildGmailHref = () => {
+    const { subject, body } = buildEmailParts();
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(BUSINESS_CONTACT.supportEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleCopyDetails = async () => {
+    const { subject, body } = buildEmailParts();
+    const text = `To: ${BUSINESS_CONTACT.supportEmail}\nSubject: ${subject}\n\n${body}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable in non-secure context
+    }
   };
 
   const resetAndClose = () => {
     setIsSubmitted(false);
+    setCopied(false);
     setCurrentStep(1);
     setFormData(INITIAL_FORM);
     setPrivacyAccepted(false);
@@ -243,28 +271,34 @@ export const DemoModal: React.FC<DemoModalProps> = ({
               </p>
 
               <div className="p-4 rounded-2xl bg-[#F8FAFF] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 max-w-md mx-auto mb-6 text-left text-xs space-y-2">
-                <div className="flex justify-between gap-4">
-                  <span className="text-slate-600 dark:text-slate-400">Selected Services:</span>
-                  <span className="font-bold text-slate-800 dark:text-slate-100 text-right">
-                    {formData.projectType.join(', ')}
-                  </span>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <span className="text-slate-600 dark:text-slate-400">Target Timeline:</span>
-                  <span className="font-bold text-slate-800 dark:text-slate-100">
-                    {formData.targetTimeline}
-                  </span>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <span className="text-slate-600 dark:text-slate-400">Contact Method:</span>
-                  <span className="font-bold text-slate-800 dark:text-slate-100 text-right">
-                    {formData.preferredContact} (
-                    {formData.preferredContact === 'Email'
-                      ? formData.email
-                      : formData.whatsappNumber || formData.email}
-                    )
-                  </span>
-                </div>
+                {formData.projectType.length > 0 && (
+                  <div className="flex justify-between gap-4">
+                    <span className="text-slate-600 dark:text-slate-400">Selected Services:</span>
+                    <span className="font-bold text-slate-800 dark:text-slate-100 text-right">
+                      {formData.projectType.join(', ')}
+                    </span>
+                  </div>
+                )}
+                {formData.targetTimeline && (
+                  <div className="flex justify-between gap-4">
+                    <span className="text-slate-600 dark:text-slate-400">Target Timeline:</span>
+                    <span className="font-bold text-slate-800 dark:text-slate-100">
+                      {formData.targetTimeline}
+                    </span>
+                  </div>
+                )}
+                {formData.preferredContact && (
+                  <div className="flex justify-between gap-4">
+                    <span className="text-slate-600 dark:text-slate-400">Contact Method:</span>
+                    <span className="font-bold text-slate-800 dark:text-slate-100 text-right">
+                      {formData.preferredContact} (
+                      {formData.preferredContact === 'Email'
+                        ? formData.email
+                        : formData.whatsappNumber || formData.email}
+                      )
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between gap-4">
                   <span className="text-slate-600 dark:text-slate-400">Marketing Updates:</span>
                   <span className="font-bold text-slate-800 dark:text-slate-100">
@@ -281,14 +315,39 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   <span>Send via Email App</span>
                 </a>
+                <a
+                  href={buildGmailHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full text-sm font-bold text-slate-700 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700"
+                >
+                  <span>Open in Gmail</span>
+                </a>
                 <button
                   type="button"
-                  onClick={resetAndClose}
-                  className="py-3 px-6 rounded-full text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+                  onClick={handleCopyDetails}
+                  className="inline-flex items-center justify-center gap-1.5 py-3 px-5 rounded-full text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
                 >
-                  Back to Homepage
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                      <span>Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4" aria-hidden="true" />
+                      <span>Copy Details</span>
+                    </>
+                  )}
                 </button>
               </div>
+              <button
+                type="button"
+                onClick={resetAndClose}
+                className="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 underline cursor-pointer"
+              >
+                Back to Homepage
+              </button>
             </div>
           ) : (
             <form
@@ -677,8 +736,8 @@ export const DemoModal: React.FC<DemoModalProps> = ({
               {/* Step 6: Review & Explicit Consent */}
               {currentStep === 6 && (
                 <div className="space-y-4">
-                  <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-4 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5 text-xs">
-                    <div className="flex justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-2">
+                  <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/70 px-4 py-1.5 border border-slate-200/80 dark:border-slate-700/80 divide-y divide-slate-200 dark:divide-slate-700 text-xs">
+                    <div className="flex justify-between gap-4 py-2.5">
                       <span className="text-slate-600 dark:text-slate-400 font-medium">
                         Name &amp; Email:
                       </span>
@@ -686,38 +745,46 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                         {formData.fullName} ({formData.email})
                       </span>
                     </div>
-                    <div className="flex justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-2">
-                      <span className="text-slate-600 dark:text-slate-400 font-medium">
-                        Business:
-                      </span>
-                      <span className="font-bold text-slate-800 dark:text-slate-100">
-                        {formData.businessName || 'Not provided'}
-                      </span>
-                    </div>
-                    <div className="flex justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-2">
-                      <span className="text-slate-600 dark:text-slate-400 font-medium">
-                        Scope:
-                      </span>
-                      <span className="font-bold text-slate-800 dark:text-slate-100 text-right">
-                        {formData.projectType.join(', ')}
-                      </span>
-                    </div>
-                    <div className="flex justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-2">
-                      <span className="text-slate-600 dark:text-slate-400 font-medium">
-                        Estimated Budget:
-                      </span>
-                      <span className="font-bold text-[#6257FF] dark:text-[#A5B4FC]">
-                        {formData.estimatedBudget}
-                      </span>
-                    </div>
-                    <div className="flex justify-between gap-4">
-                      <span className="text-slate-600 dark:text-slate-400 font-medium">
-                        Preferred Contact:
-                      </span>
-                      <span className="font-bold text-slate-800 dark:text-slate-100">
-                        {formData.preferredContact}
-                      </span>
-                    </div>
+                    {formData.businessName.trim() && (
+                      <div className="flex justify-between gap-4 py-2.5">
+                        <span className="text-slate-600 dark:text-slate-400 font-medium">
+                          Business:
+                        </span>
+                        <span className="font-bold text-slate-800 dark:text-slate-100 text-right">
+                          {formData.businessName}
+                        </span>
+                      </div>
+                    )}
+                    {formData.projectType.length > 0 && (
+                      <div className="flex justify-between gap-4 py-2.5">
+                        <span className="text-slate-600 dark:text-slate-400 font-medium">
+                          Scope:
+                        </span>
+                        <span className="font-bold text-slate-800 dark:text-slate-100 text-right">
+                          {formData.projectType.join(', ')}
+                        </span>
+                      </div>
+                    )}
+                    {formData.estimatedBudget && (
+                      <div className="flex justify-between gap-4 py-2.5">
+                        <span className="text-slate-600 dark:text-slate-400 font-medium">
+                          Estimated Budget:
+                        </span>
+                        <span className="font-bold text-[#6257FF] dark:text-[#A5B4FC] text-right">
+                          {formData.estimatedBudget}
+                        </span>
+                      </div>
+                    )}
+                    {formData.preferredContact && (
+                      <div className="flex justify-between gap-4 py-2.5">
+                        <span className="text-slate-600 dark:text-slate-400 font-medium">
+                          Preferred Contact:
+                        </span>
+                        <span className="font-bold text-slate-800 dark:text-slate-100 text-right">
+                          {formData.preferredContact}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Required Enquiry Privacy Notice & Acknowledgement */}
@@ -790,18 +857,30 @@ export const DemoModal: React.FC<DemoModalProps> = ({
               <div />
             )}
 
-            <button
-              type="button"
-              onClick={handleNext}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#6257FF] hover:bg-[#5246ea] shadow-md shadow-[#6257FF]/25 cursor-pointer ml-auto"
-            >
-              <span>{currentStep === totalSteps ? 'Submit Demo Request' : 'Next Step'}</span>
-              {currentStep === totalSteps ? (
-                <Send className="w-3.5 h-3.5" aria-hidden="true" />
-              ) : (
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <div className="flex items-center gap-2 ml-auto">
+              {currentStep < totalSteps && (
+                <button
+                  type="button"
+                  onClick={handleSkipToReview}
+                  className="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                >
+                  Skip to Submit
+                </button>
               )}
-            </button>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#6257FF] hover:bg-[#5246ea] shadow-md shadow-[#6257FF]/25 cursor-pointer"
+              >
+                <span>{currentStep === totalSteps ? 'Send Request' : 'Next Step'}</span>
+                {currentStep === totalSteps ? (
+                  <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
         )}
       </div>

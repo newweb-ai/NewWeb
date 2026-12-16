@@ -1,11 +1,12 @@
 import React from 'react';
 import { ArrowRight, MessageCircle, MessageSquare, Check } from 'lucide-react';
+import { BUSINESS_CONTACT } from '../data/legalContent';
 
 interface CtaBannerProps {
   onOpenDemoModal: () => void;
 }
 
-const WHATSAPP_URL = `https://wa.me/15550192831?text=${encodeURIComponent("Hi New Web team, I'd like to discuss a project!")}`;
+const WHATSAPP_URL = `https://wa.me/${BUSINESS_CONTACT.whatsappPhone}?text=${encodeURIComponent("Hi New Web team, I'd like to discuss a project!")}`;
 
 export const CtaBanner: React.FC<CtaBannerProps> = ({
   onOpenDemoModal

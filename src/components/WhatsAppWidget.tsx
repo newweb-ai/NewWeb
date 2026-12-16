@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { MessageCircle, X, Send } from 'lucide-react';
+import { BUSINESS_CONTACT } from '../data/legalContent';
 
 export const WhatsAppWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [userMsg, setUserMsg] = useState("Hi New Web team, I'd like to discuss a project!");
 
-  // Placeholder agency phone number pending confirmed WhatsApp Business number from client
-  const agencyPhone = '15550192831';
-  const whatsappUrl = `https://wa.me/${agencyPhone}?text=${encodeURIComponent(userMsg)}`;
+  const whatsappUrl = `https://wa.me/${BUSINESS_CONTACT.whatsappPhone}?text=${encodeURIComponent(userMsg)}`;
 
   useEffect(() => {
     if (!isOpen) return;

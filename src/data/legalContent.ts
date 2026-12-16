@@ -42,8 +42,8 @@ export const BUSINESS_CONTACT = {
     '[To be confirmed: Legal business / operating entity name and registration details]',
   registeredAddressNotice:
     '[To be confirmed: Registered / principal business address]',
-  whatsappNotice:
-    '[To be confirmed: Verified WhatsApp Business phone number — placeholder widget number should be replaced prior to launch]',
+  whatsappPhone: '918928948248',
+  whatsappNotice: '+91 89289 48248',
   governingLawNotice:
     '[To be confirmed by legal counsel: Applicable governing law and dispute resolution jurisdiction]',
 };

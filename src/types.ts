@@ -57,7 +57,7 @@ export interface DemoFormData {
   businessName: string;
   country: string;
   whatsappNumber: string;
-  preferredContact: 'Email' | 'WhatsApp';
+  preferredContact: 'Email' | 'WhatsApp' | '';
   projectType: string[];
   targetTimeline: string;
   designPreference: string;
