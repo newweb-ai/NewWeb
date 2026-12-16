@@ -1,4 +1,8 @@
 import { ServiceItem, ProcessStep, TeamMember, PortfolioProject, FaqItem } from '../types';
+import simranImg from '../assets/images/Simran.jpeg';
+import ankitImg from '../assets/images/Ankit.jpeg';
+import garvitaImg from '../assets/images/Garvita.jpeg';
+import sakshiImg from '../assets/images/Sakshi.jpeg';
 
 export const SERVICES_DATA: ServiceItem[] = [
   {
@@ -149,6 +153,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'simran',
     name: 'Simran Bhargava',
     title: 'The Product Visionary',
+    image: simranImg,
     bio: 'Drives product strategy and ensures web solutions are designed around real user needs.',
     expertise: ['Product Strategy', 'UX Direction', 'Client Alignment'],
     linkedinUrl: 'https://linkedin.com',
@@ -158,6 +163,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'ankit',
     name: 'Ankit Singh',
     title: 'The Digital Architect',
+    image: ankitImg,
     bio: 'Designs and builds modern digital experiences with a focus on performance and scale.',
     expertise: ['Full-Stack Engineering', 'System Architecture', 'Modern Web'],
     linkedinUrl: 'https://linkedin.com',
@@ -177,6 +183,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Garvita Arora',
     title: 'Chartered Accountant & Legal Advisor',
     badge: 'CA & Legal Services',
+    image: garvitaImg,
     bio: 'Provides end-to-end Chartered Accountancy, tax, compliance, and complete legal services to help businesses launch and scale with confidence.',
     expertise: ['CA & Tax Advisory', 'Legal Compliance', 'Business Structuring'],
     linkedinUrl: 'https://linkedin.com',
@@ -187,6 +194,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Sakshi',
     title: 'The Growth & Marketing Strategist',
     badge: 'Marketing Lead',
+    image: sakshiImg,
     bio: 'Crafts brand positioning and data-driven marketing campaigns that turn online visibility into measurable customer growth.',
     expertise: ['Digital Marketing', 'Brand Growth', 'Campaign Strategy'],
     linkedinUrl: 'https://linkedin.com',

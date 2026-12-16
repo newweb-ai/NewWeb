@@ -24,6 +24,7 @@ export interface TeamMember {
   name: string;
   title: string;
   badge?: string;
+  image?: string;
   bio: string;
   expertise: string[];
   linkedinUrl: string;

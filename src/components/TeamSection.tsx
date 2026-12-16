@@ -28,14 +28,22 @@ export const TeamSection: React.FC = () => {
               className="group bg-white dark:bg-slate-900/90 rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 hover:border-[#6257FF]/40 dark:hover:border-indigo-400/50 shadow-xs hover:shadow-xl hover:shadow-[#6257FF]/8 dark:hover:shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 flex flex-col"
             >
               <div className="flex-1 flex flex-col">
-                {/* Portrait Placeholder Container */}
+                {/* Portrait Container */}
                 <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-6 bg-gradient-to-tr from-slate-100 via-slate-50 to-[#F3EEFF] dark:from-slate-800 dark:via-slate-900 dark:to-indigo-950/60 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-300">
-                  {/* Stylized Modern Avatar Placeholder */}
-                  <div className={`w-24 h-24 rounded-full bg-gradient-to-tr ${member.avatarGradient} p-1 shadow-lg flex items-center justify-center text-white`}>
-                    <div className="w-full h-full rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center font-display text-2xl font-bold tracking-wider">
-                      {member.name.split(' ').map(n => n[0]).join('')}
+                  {member.image ? (
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  ) : (
+                    /* Stylized Modern Avatar Placeholder */
+                    <div className={`w-24 h-24 rounded-full bg-gradient-to-tr ${member.avatarGradient} p-1 shadow-lg flex items-center justify-center text-white`}>
+                      <div className="w-full h-full rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center font-display text-2xl font-bold tracking-wider">
+                        {member.name.split(' ').map(n => n[0]).join('')}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Corner Label */}
                   <div className="absolute bottom-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-[10px] font-semibold text-slate-500 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/80 shadow-2xs">

@@ -23,7 +23,7 @@ const INITIAL_FORM: DemoFormData = {
   fullName: '',
   email: '',
   businessName: '',
-  country: 'United States',
+  country: '',
   whatsappNumber: '',
   preferredContact: '',
   projectType: [],
@@ -80,6 +80,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
       } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
         newErrors.email = 'Please provide a valid email address';
       }
+      if (!formData.country.trim()) newErrors.country = 'Country is required';
       if (formData.preferredContact === 'WhatsApp' && !formData.whatsappNumber.trim()) {
         newErrors.whatsappNumber =
           'WhatsApp number is required when WhatsApp is selected as preferred contact';
@@ -449,14 +450,19 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                         htmlFor="demo-country"
                         className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5"
                       >
-                        Country (Optional)
+                        Country * (Required)
                       </label>
                       <select
                         id="demo-country"
+                        required
+                        aria-required="true"
+                        aria-invalid={Boolean(errors.country)}
+                        aria-describedby={errors.country ? 'demo-country-err' : undefined}
                         value={formData.country}
                         onChange={(e) => setFormData({ ...formData, country: e.target.value })}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#6257FF] dark:focus:border-[#818CF8] bg-white dark:bg-slate-800/80"
                       >
+                        <option value="">Select your country</option>
                         <option value="United States">United States</option>
                         <option value="India">India</option>
                         <option value="United Kingdom">United Kingdom</option>
@@ -466,6 +472,15 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                         <option value="Singapore">Singapore</option>
                         <option value="Other">Other</option>
                       </select>
+                      {errors.country && (
+                        <p
+                          id="demo-country-err"
+                          role="alert"
+                          className="text-xs text-rose-600 dark:text-rose-400 mt-1"
+                        >
+                          {errors.country}
+                        </p>
+                      )}
                     </div>
                   </div>
 

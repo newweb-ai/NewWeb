@@ -151,7 +151,7 @@ export const Footer: React.FC<FooterProps> = ({
                   Book a Demo
                 </button>
               </li>
-              <li>
+              <li className="hidden">
                 <button
                   type="button"
                   onClick={onOpenAiAssistant}
@@ -170,40 +170,42 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
             </ul>
 
-            <h2 className="font-display text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">
-              Follow Us
-            </h2>
-            <div className="flex items-center gap-3">
-              {/* Instagram marked Coming soon */}
-              <div className="relative group inline-flex items-center">
-                <button
-                  type="button"
-                  aria-disabled="true"
-                  aria-label="Instagram (Coming soon)"
-                  title="Instagram (Coming soon)"
-                  onClick={(e) => e.preventDefault()}
-                  className="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-pink-600 dark:text-pink-400 flex items-center justify-center opacity-80 cursor-not-allowed shadow-2xs"
-                >
-                  <Instagram className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-semibold px-2 py-0.5 rounded shadow-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none"
-                >
-                  Coming soon
-                </span>
-              </div>
+            <div className="hidden">
+              <h2 className="font-display text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">
+                Follow Us
+              </h2>
+              <div className="flex items-center gap-3">
+                {/* Instagram marked Coming soon */}
+                <div className="relative group inline-flex items-center">
+                  <button
+                    type="button"
+                    aria-disabled="true"
+                    aria-label="Instagram (Coming soon)"
+                    title="Instagram (Coming soon)"
+                    onClick={(e) => e.preventDefault()}
+                    className="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-pink-600 dark:text-pink-400 flex items-center justify-center opacity-80 cursor-not-allowed shadow-2xs"
+                  >
+                    <Instagram className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-semibold px-2 py-0.5 rounded shadow-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none"
+                  >
+                    Coming soon
+                  </span>
+                </div>
 
-              {/* LinkedIn */}
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[#6257FF] dark:text-[#A5B4FC] hover:bg-[#6257FF] dark:hover:bg-[#6257FF] hover:text-white dark:hover:text-white flex items-center justify-center transition-all duration-200 shadow-2xs cursor-pointer"
-                aria-label="New Web LinkedIn (opens in new tab)"
-              >
-                <Linkedin className="w-4 h-4" aria-hidden="true" />
-              </a>
+                {/* LinkedIn */}
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[#6257FF] dark:text-[#A5B4FC] hover:bg-[#6257FF] dark:hover:bg-[#6257FF] hover:text-white dark:hover:text-white flex items-center justify-center transition-all duration-200 shadow-2xs cursor-pointer"
+                  aria-label="New Web LinkedIn (opens in new tab)"
+                >
+                  <Linkedin className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
