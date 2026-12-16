@@ -117,7 +117,7 @@ export const AiAssistantWidget: React.FC<AiAssistantWidgetProps> = ({
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Close Assistant' : 'Open Assistant'}
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-tr from-[#6257FF] to-[#A855F7] text-white flex items-center justify-center shadow-xl shadow-[#6257FF]/35 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer group"
+        className="hidden fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-tr from-[#6257FF] to-[#A855F7] text-white items-center justify-center shadow-xl shadow-[#6257FF]/35 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer group"
       >
         <Bot className="w-6 h-6 group-hover:rotate-6 transition-transform" aria-hidden="true" />
       </button>

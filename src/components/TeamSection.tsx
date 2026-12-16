@@ -20,7 +20,7 @@ export const TeamSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 3 Founder Cards */}
+        {/* Team Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {TEAM_MEMBERS.map((member) => (
             <div
@@ -39,7 +39,7 @@ export const TeamSection: React.FC = () => {
 
                   {/* Corner Label */}
                   <div className="absolute bottom-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-[10px] font-semibold text-slate-500 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/80 shadow-2xs">
-                    Founder &amp; Partner
+                    {member.badge ?? 'Founder & Partner'}
                   </div>
                 </div>
 

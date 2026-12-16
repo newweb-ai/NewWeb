@@ -1,14 +1,14 @@
 import React from 'react';
-import { ArrowRight, MessageSquare, Check } from 'lucide-react';
+import { ArrowRight, MessageCircle, MessageSquare, Check } from 'lucide-react';
 
 interface CtaBannerProps {
   onOpenDemoModal: () => void;
-  onOpenAiAssistant: () => void;
 }
 
+const WHATSAPP_URL = `https://wa.me/15550192831?text=${encodeURIComponent("Hi New Web team, I'd like to discuss a project!")}`;
+
 export const CtaBanner: React.FC<CtaBannerProps> = ({
-  onOpenDemoModal,
-  onOpenAiAssistant
+  onOpenDemoModal
 }) => {
   return (
     <section id="book-demo" className="py-20 bg-transparent relative z-10">
@@ -44,14 +44,15 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({
                   Or
                 </div>
 
-                <button
-                  type="button"
-                  onClick={onOpenAiAssistant}
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-slate-700 dark:text-slate-100 bg-white/90 dark:bg-slate-800/90 hover:bg-white dark:hover:bg-slate-800 active:scale-[0.98] border border-slate-200 dark:border-slate-700 shadow-sm transition-all duration-200 cursor-pointer"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#A855F7] dark:text-[#C084FC]" aria-hidden="true" />
-                  <span>Chat with Our AI Assistant</span>
-                </button>
+                  <MessageCircle className="w-4 h-4 text-[#15803D] dark:text-emerald-400" aria-hidden="true" />
+                  <span>Connect on WhatsApp</span>
+                </a>
               </div>
             </div>
 

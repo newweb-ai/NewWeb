@@ -37,7 +37,7 @@ export const LAST_UPDATED_DATE = '16 November 2026';
 
 export const BUSINESS_CONTACT = {
   brandName: 'NewWeb (also styled New Web)',
-  supportEmail: 'contact@newweb.agency',
+  supportEmail: 'contact@newweb.solutions',
   legalEntityNotice:
     '[To be confirmed: Legal business / operating entity name and registration details]',
   registeredAddressNotice:

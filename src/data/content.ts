@@ -171,6 +171,26 @@ export const TEAM_MEMBERS: TeamMember[] = [
     expertise: ['AI Integrations', 'Conversational Agents', 'Automation'],
     linkedinUrl: 'https://linkedin.com',
     avatarGradient: 'from-[#A855F7] to-[#EC4899]'
+  },
+  {
+    id: 'garvita',
+    name: 'Garvita Arora',
+    title: 'Chartered Accountant & Legal Advisor',
+    badge: 'CA & Legal Services',
+    bio: 'Provides end-to-end Chartered Accountancy, tax, compliance, and complete legal services to help businesses launch and scale with confidence.',
+    expertise: ['CA & Tax Advisory', 'Legal Compliance', 'Business Structuring'],
+    linkedinUrl: 'https://linkedin.com',
+    avatarGradient: 'from-[#10B981] to-[#3B82F6]'
+  },
+  {
+    id: 'sakshi',
+    name: 'Sakshi',
+    title: 'The Growth & Marketing Strategist',
+    badge: 'Marketing Lead',
+    bio: 'Crafts brand positioning and data-driven marketing campaigns that turn online visibility into measurable customer growth.',
+    expertise: ['Digital Marketing', 'Brand Growth', 'Campaign Strategy'],
+    linkedinUrl: 'https://linkedin.com',
+    avatarGradient: 'from-[#F59E0B] to-[#EC4899]'
   }
 ];
 

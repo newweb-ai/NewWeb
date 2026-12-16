@@ -203,10 +203,7 @@ export default function App() {
             <WhyNewWeb />
 
             {/* Book Your Free Demo CTA Banner */}
-            <CtaBanner
-              onOpenDemoModal={handleOpenDemo}
-              onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
-            />
+            <CtaBanner onOpenDemoModal={handleOpenDemo} />
 
             {/* FAQ Accordion */}
             <FaqSection />
