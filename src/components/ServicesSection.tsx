@@ -420,21 +420,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenDemoModa
 
         {/* Transition Bridge to How We Work */}
         <RevealOnScroll className="mt-16 sm:mt-20 pt-10 border-t border-slate-200/80 dark:border-slate-800 flex flex-col items-center text-center">
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3 text-balance max-w-2xl">
             Start with one service or build your full growth roadmap
-          </h3>
+          </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mb-6">
             Whether you need a custom website today or a connected system spanning commerce, automation, visibility, advisory, and physical branding, we guide every step clearly.
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-3.5">
-            <button
-              type="button"
-              onClick={onOpenDemoModal}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-[#6257FF] hover:bg-[#5246ea] shadow-md shadow-[#6257FF]/25 transition-all cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <span>Book Your Free Demo</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
             <a
               href="#process"
               onClick={(e) => {

@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({
     { name: 'How We Work', href: '#process', id: 'process' },
     { name: 'Ownership Promise', href: '#ownership', id: 'ownership' },
     { name: 'Our Team', href: '#team', id: 'team' },
-    { name: 'Portfolio', href: '#portfolio', id: 'portfolio' },
+    // { name: 'Portfolio', href: '#portfolio', id: 'portfolio' },
     { name: 'FAQ', href: '#faq', id: 'faq' },
   ];
 

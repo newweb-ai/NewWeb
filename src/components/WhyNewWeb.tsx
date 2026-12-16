@@ -75,9 +75,9 @@ export const WhyNewWeb: React.FC = () => {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
+              {/* <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
                 Standard In All Engagements
-              </div>
+              </div> */}
             </div>
           ))}
         </div>

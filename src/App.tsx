@@ -12,7 +12,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { HowWeWork } from './components/HowWeWork';
 import { OwnershipSection } from './components/OwnershipSection';
 import { TeamSection } from './components/TeamSection';
-import { PortfolioSection } from './components/PortfolioSection';
+// import { PortfolioSection } from './components/PortfolioSection';
 import { WhyNewWeb } from './components/WhyNewWeb';
 import { CtaBanner } from './components/CtaBanner';
 import { FaqSection } from './components/FaqSection';
@@ -197,7 +197,7 @@ export default function App() {
             <TeamSection />
 
             {/* Portfolio: Pan Media Solutions (Client), E-commerce Concept, AI Prototype */}
-            <PortfolioSection onOpenDemoModal={handleOpenDemo} />
+            {/* <PortfolioSection onOpenDemoModal={handleOpenDemo} /> */}
 
             {/* Why New Web */}
             <WhyNewWeb />
