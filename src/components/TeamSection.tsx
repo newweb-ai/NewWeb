@@ -29,7 +29,7 @@ export const TeamSection: React.FC = () => {
             >
               <div className="flex-1 flex flex-col">
                 {/* Portrait Container */}
-                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-6 bg-gradient-to-tr from-slate-100 via-slate-50 to-[#F3EEFF] dark:from-slate-800 dark:via-slate-900 dark:to-indigo-950/60 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-300">
+                <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-6 bg-gradient-to-tr from-slate-100 via-slate-50 to-[#F3EEFF] dark:from-slate-800 dark:via-slate-900 dark:to-indigo-950/60 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-300">
                   {member.image ? (
                     <img
                       src={member.image}

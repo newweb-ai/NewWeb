@@ -180,9 +180,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'garvita',
-    name: 'Garvita Arora',
+    name: 'Garvita Jain',
     title: 'Chartered Accountant & Legal Advisor',
-    badge: 'CA & Legal Services',
+    badge: 'CA & Legal Services Head',
     image: garvitaImg,
     bio: 'Provides end-to-end Chartered Accountancy, tax, compliance, and complete legal services to help businesses launch and scale with confidence.',
     expertise: ['CA & Tax Advisory', 'Legal Compliance', 'Business Structuring'],
@@ -191,9 +191,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'sakshi',
-    name: 'Sakshi',
+    name: 'Tanvi Kapoor',
     title: 'The Growth & Marketing Strategist',
-    badge: 'Marketing Lead',
+    badge: 'Marketing & Sales Head',
     image: sakshiImg,
     bio: 'Crafts brand positioning and data-driven marketing campaigns that turn online visibility into measurable customer growth.',
     expertise: ['Digital Marketing', 'Brand Growth', 'Campaign Strategy'],

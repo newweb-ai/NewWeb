@@ -147,12 +147,12 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     imageSrc: SERVICE_IMAGE_ASSETS['marketing-sales'],
     imageAlt: 'Marketing workspace monitor and tablet showing social media campaign grids, ad metrics, and sales funnel analytics',
     accent: {
-      text: 'text-rose-700 dark:text-rose-300',
-      borderHover: 'hover:border-rose-300/90 dark:hover:border-rose-400/45',
-      softBg: 'from-rose-50/60 via-white to-indigo-50/40',
-      dotBg: 'bg-rose-600',
-      ringColor: 'ring-rose-500/20',
-      buttonHover: 'hover:bg-rose-600 hover:text-white hover:border-rose-600'
+      text: 'text-[#5B9BD5] dark:text-blue-300',
+      borderHover: 'hover:border-blue-300/90 dark:hover:border-blue-400/45',
+      softBg: 'from-blue-50/70 via-white to-sky-50/40',
+      dotBg: 'bg-blue-400',
+      ringColor: 'ring-blue-300/30',
+      buttonHover: 'hover:bg-blue-500 hover:text-white hover:border-blue-500'
     }
   },
   {
